@@ -1,0 +1,16 @@
+HARIPRIYA ENGINEERING — DEMO WEBSITE
+
+Open index.html to begin.
+
+Pages:
+- index.html
+- about.html
+- peb-warehousing.html
+- factory-industrial.html
+- commercial-buildings.html
+- build-smart.html
+- projects.html
+- brochures.html
+- partner-network.html
+- locations.html
+- contact.html
