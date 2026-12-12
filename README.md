@@ -1,14 +1,17 @@
 # Haripriya Engineering Demo Website
 
-Multi-page demo website for a sample engineering and infrastructure company.
+This repository currently stores a compressed website package: `haripriya-demo-website.tar.gz`.
 
-## Download and run
+## Package contents
 
-1. Download `haripriya-demo-website-github.tar.gz` from this repository.
-2. Extract it. It contains the `haripriya-demo-website/` project folder.
-3. On Windows, open that folder and double-click `start-website.bat`.
-4. The local preview opens at http://localhost:8000.
+- `build-smart.html`
+- `about.html`
+- `brochures.html`
 
-Python 3 is required for the Windows launcher. This is a local demo, not a public deployment.
+The Windows `.bat` launcher has been removed.
 
-The project includes 11 HTML pages, shared CSS and JavaScript, and sample placeholder company content. Replace all sample contact details, project claims, testimonials, and imagery with client-approved information before launch. The enquiry form is front-end demo functionality only.
+## Vercel deployment note
+
+Vercel does not automatically unpack a `.tar.gz` file. The archive is not a deploy-ready repository root: it does not contain an `index.html` entry page or the referenced `assets/styles.css` and `assets/site.js` files.
+
+To deploy the website, the complete project needs to be extracted into the repository root, including its entry page and assets folder. Once those files are present, configure Vercel as a static site with no build command and the project root as the output directory.
