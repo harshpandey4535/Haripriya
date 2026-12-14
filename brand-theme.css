@@ -1,0 +1,51 @@
+/* Haripriya approved palette: blue + white with orange limited to small accents. */
+:root{--ink:#1a2b56;--ink-2:#29477e;--steel:#496e9c;--steel-2:#7b9ac0;--accent:#d4642c;--accent-dark:#af4819;--paper:#ffffff;--mist:#f2f7ff;--mist-2:#e7effb;--muted:#60748f;--line:#d9e5f5;--dark:#13264e;--shadow:0 22px 60px rgba(18,38,79,.14);--brand-blue:#244d88;--brand-blue-hover:#173967;--brand-orange-soft:#ffc293}
+body,.site-header{background:#fff;color:var(--ink)}
+.topbar,.site-footer,.section-dark,.process-strip{background:var(--dark)}
+.hero{background-color:var(--dark)}
+.hero-overlay{background:linear-gradient(90deg,rgba(12,32,70,.94) 0%,rgba(17,43,85,.79) 48%,rgba(19,47,89,.27) 100%),linear-gradient(0deg,rgba(11,30,63,.45),transparent 45%)}
+.section-muted,.enquiry-form,.cms-empty,.cms-loading{background:var(--mist)}
+.demo-ribbon{background:#eaf1fb;color:#526d90}
+.demo-ribbon span:first-child{color:var(--accent-dark);border-right-color:#cfdaea}
+.main-nav,.main-nav a,.secondary-inner a{color:var(--ink)}
+.brand-text small{color:var(--steel)}
+.dropdown-menu{border-top-color:var(--brand-blue)}
+.dropdown-menu a:hover{background:var(--mist)}
+.nav-contact,.btn-accent,.service-index,.portfolio-image>span,.map-pin{background:var(--brand-blue);color:#fff}
+.nav-contact:hover,.btn-accent:hover{background:var(--brand-blue-hover)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--brand-blue)}
+.btn-light:hover,.social-links a:hover{background:var(--brand-blue);color:#fff;border-color:var(--brand-blue)}
+.gallery-filters button.active,.gallery-filters button:hover{background:var(--brand-blue);border-color:var(--brand-blue);color:#fff}
+.visual-stamp{background:var(--ink);border-top:4px solid var(--accent)}
+.footer-cta{background:linear-gradient(110deg,#1a2b56 0%,#28518a 100%);color:#fff}
+.footer-cta h2 em{color:var(--brand-orange-soft)}
+.footer-cta .btn-light{color:var(--ink)}
+.site-footer{background:#102145}
+.project-card,.gallery-lightbox{background:var(--dark)}
+.image-caption{background:rgba(12,32,70,.87)}
+.hero-note{background:rgba(10,28,62,.68)}
+h1 em,h2 em{color:var(--accent-dark)}
+.hero h1 em,.page-hero h1 em,.section-dark h2 em{color:var(--brand-orange-soft)}
+.main-nav>a:not(.nav-contact):after,.nav-dropdown>a:after{background:var(--accent)}
+.eyebrow-line,.vertical-rule,.mini-dot{background:var(--accent)}
+.crumb,.chevron,.circle-arrow,.text-link span,.value-list>div>b,.process-grid span,.project-meta b,.quote-mark,.review-stars{color:var(--accent)}
+.text-link,.hero-note{border-color:var(--accent)}
+.service-card:hover{box-shadow:var(--shadow)}
+.contact-note,.demo-ribbon span:first-child{color:var(--accent-dark)}
+.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus{border-color:var(--brand-blue)}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.admin-body{background:#f2f7ff;color:var(--ink)}
+.admin-auth-screen{background:linear-gradient(120deg,rgba(12,30,70,.91),rgba(26,51,100,.85)),url('https://images.pexels.com/photos/12171800/pexels-photo-12171800.jpeg?auto=compress&cs=tinysrgb&w=1800') center/cover}
+.admin-sidebar,.admin-avatar{background:var(--dark)}
+.admin-sidebar-logo{background:#f0f5fc}
+.admin-sidebar nav button.active,.admin-sidebar nav button:hover{background:#284a83;color:#fff}
+.admin-sidebar nav button.active span{color:var(--brand-orange-soft)}
+.admin-sidebar nav b{background:var(--accent)}
+.admin-primary-btn{background:var(--brand-blue);border-color:var(--brand-blue);color:#fff}
+.admin-primary-btn:hover{background:var(--brand-blue-hover);border-color:var(--brand-blue-hover)}
+.admin-overview-actions button:hover,.admin-table-wrap button:hover,.admin-photo-card button:hover,.admin-review button:hover{background:#eaf2ff}
+.admin-topbar,.admin-editor,.admin-review,.admin-stats>div,.admin-photo-card{background:#fff}
+.admin-notice{background:#fff5ef;border-left-color:var(--accent);color:#804a2f}
+.admin-tag{background:#e7effa;color:var(--ink)}
+.admin-tag.pending{background:#fff2e8;color:#a75529}
