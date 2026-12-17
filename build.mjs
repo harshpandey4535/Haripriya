@@ -29,5 +29,5 @@ for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.html'))){
 }
 console.log('Applied blue-and-white Haripriya theme to '+themedPages+' pages.');
 
-// Optional isolated PEB film is built only when all pre-rendered assets exist.
-await import('./hp-motion/inject.mjs');
+// Approved lightweight static visual integration. No video media is built or shipped.
+await import('./hp-refresh/inject.mjs');
