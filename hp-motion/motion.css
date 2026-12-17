@@ -1,0 +1,32 @@
+/* All selectors isolated under the single new hp-motion-track component. */
+.hp-motion-track{--hp-motion-screen:100svh;display:block;position:relative;width:100%;height:440svh;margin:0;padding:0;isolation:isolate;background:#fff}
+.hp-motion-track .hp-motion-scene{position:sticky;top:0;display:block;width:100%;height:var(--hp-motion-screen);overflow:hidden;isolation:isolate;background:#fff}
+.hp-motion-track .hp-motion-video,
+.hp-motion-track .hp-motion-poster,
+.hp-motion-track .hp-motion-matte{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;pointer-events:none}
+.hp-motion-track .hp-motion-poster{z-index:1;opacity:1;transition:opacity .2s linear}
+.hp-motion-track .hp-motion-poster img,
+.hp-motion-track .hp-motion-matte img,
+.hp-motion-track .hp-motion-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hp-motion-track .hp-motion-video{z-index:2;opacity:0}
+.hp-motion-track.hp-motion--video-ready .hp-motion-video{opacity:1}
+.hp-motion-track.hp-motion--video-ready .hp-motion-poster{opacity:0}
+.hp-motion-track .hp-motion-letters{position:absolute;z-index:3;top:33%;left:0;width:max-content;max-width:none;color:#E9E9E9;font-family:Impact,"Arial Narrow","Arial Black",sans-serif;font-weight:900;font-size:clamp(90px,18vw,330px);line-height:.96;letter-spacing:-.032em;white-space:nowrap;text-transform:uppercase;opacity:0;user-select:none;pointer-events:none;transform:translate3d(110vw,0,0);will-change:transform}
+.hp-motion-track .hp-motion-matte{z-index:4;opacity:0}
+.hp-motion-track .hp-motion-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;padding:0;border:0}
+.hp-motion-track.hp-motion--static{height:auto!important}
+.hp-motion-track.hp-motion--static .hp-motion-scene{position:relative;height:min(70svh,700px);min-height:280px}
+.hp-motion-track.hp-motion--static .hp-motion-video,
+.hp-motion-track.hp-motion--static .hp-motion-matte,
+.hp-motion-track.hp-motion--static .hp-motion-letters{display:none!important}
+.hp-motion-track.hp-motion--static .hp-motion-poster{opacity:1!important}
+@media(max-width:1024px){.hp-motion-track .hp-motion-letters{font-size:clamp(82px,18vw,185px);top:34%}}
+@media(max-width:680px){
+.hp-motion-track .hp-motion-video,.hp-motion-track .hp-motion-poster img,.hp-motion-track .hp-motion-matte img{object-position:center}
+.hp-motion-track .hp-motion-letters{font-size:clamp(69px,22vw,110px);top:42%;letter-spacing:-.045em}
+.hp-motion-track.hp-motion--static .hp-motion-scene{height:min(65svh,600px);min-height:300px}}
+@media(prefers-reduced-motion:reduce){
+.hp-motion-track{height:auto!important}
+.hp-motion-track .hp-motion-scene{position:relative;height:min(70svh,700px)}
+.hp-motion-track .hp-motion-video,.hp-motion-track .hp-motion-matte,.hp-motion-track .hp-motion-letters{display:none!important}
+.hp-motion-track .hp-motion-poster{opacity:1!important;transition:none!important}}
