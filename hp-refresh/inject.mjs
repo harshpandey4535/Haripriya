@@ -28,12 +28,12 @@ if(html.includes('hp-refresh-hero-art'))throw Error('Template refresh already in
 
 html=html.replace('<body data-page="index.html">','<body class="hp-refresh" data-page="index.html">');
 html=html.replace('</head>','<link rel="stylesheet" href="assets/hp-refresh/design.css">\n</head>');
-const heroImage=`<div class="hp-refresh-hero-art" aria-hidden="true"><img src="assets/hp-refresh/warehouse-hero-small.webp" alt="" width="800" height="460" fetchpriority="high"></div>`;
+const heroImage=`<div class="hp-refresh-hero-art" aria-hidden="true"><img src="assets/hp-refresh/warehouse-hero-small.webp" alt="" width="1000" height="600" fetchpriority="high"></div>`;
 html=html.replace('<section class="hero hero-home"><div class="hero-overlay"></div>',
   `<section class="hero hero-home hp-refresh-hero">${heroImage}<div class="hero-overlay"></div>`);
 
 const showcase=`<section class="hp-refresh-showcase" aria-label="Industrial steel construction and Haripriya's engineering services">
-  <div class="hp-refresh-showcase-art"><img src="assets/hp-refresh/peb-construction-small.webp" alt="Concept visualization of a mobile crane lifting a steel roof beam alongside a pre-engineered warehouse under construction" width="1000" height="317" loading="lazy" decoding="async"></div>
+  <div class="hp-refresh-showcase-art"><img src="assets/hp-refresh/peb-construction-small.webp" alt="Concept visualization of a mobile crane lifting a steel roof beam alongside a pre-engineered warehouse under construction" width="1200" height="440" loading="lazy" decoding="async"></div>
 </section>`;
 const introStart='<section class="intro-section section-pad">';
 const servicesStart='<section class="services-section section-pad section-muted">';

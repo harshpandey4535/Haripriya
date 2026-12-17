@@ -99,3 +99,20 @@ body.hp-refresh{--hp-navy:#1A2B56;--hp-blue:#244D88;--hp-orange:#D4642C;--hp-mis
  .hp-refresh .hp-refresh-hero .hero-content{min-height:600px}
  .hp-refresh .hp-refresh-hero .hero-note{width:85%}
 }
+
+/* Final responsive QA refinements: CTA contrast and non-overlapping hero content. */
+.hp-refresh .main-nav > a.nav-contact,
+.hp-refresh .main-nav > a.nav-contact:visited,
+.hp-refresh .main-nav > a.nav-contact:hover,
+.hp-refresh .main-nav > a.nav-contact span{color:#fff !important}
+@media(max-width:800px){
+ .hp-refresh .hp-refresh-hero .hero-content{min-height:0;display:flex;flex-direction:column;align-items:flex-start;padding-top:72px;padding-bottom:34px}
+ .hp-refresh .hp-refresh-hero .hero-note{position:relative;left:auto;right:auto;bottom:auto;margin:28px 0 0;align-self:flex-start;width:min(300px,100%)}
+ .hp-refresh .hp-refresh-hero .hero-copy{max-width:560px}
+ .hp-refresh .hp-refresh-hero .hero-bottom>span:last-child{display:none}
+}
+@media(max-width:540px){
+ .hp-refresh .hp-refresh-hero .hero-content{min-height:0;padding:48px 0 28px}
+ .hp-refresh .hp-refresh-hero .hero-note{margin-top:20px;padding:14px 18px;width:min(300px,100%)}
+ .hp-refresh .hp-refresh-hero .hero-bottom{justify-content:flex-end}
+}
