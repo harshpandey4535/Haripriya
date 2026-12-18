@@ -1,0 +1,96 @@
+:root {
+  --hp-ease:cubic-bezier(.2,.76,.19,1);
+  --hp-navy:#1a2b56;
+  --hp-blue:#244d88;
+  --hp-orange:#d4642c;
+}
+.hp-progress {
+  position:fixed; z-index:99; inset:0 0 auto; height:3px; pointer-events:none;
+  background:linear-gradient(to right,#244d88 90%,#d4642c 90%);
+  transform:scaleX(0); transform-origin:left;
+}
+.site-header { z-index:20; }
+.nav-dropdown:focus-within .dropdown-menu { opacity:1; visibility:visible; transform:none; pointer-events:auto }
+.menu-toggle span { transition:transform .32s var(--hp-ease),opacity .2s }
+.menu-toggle[aria-expanded=true] span:first-child { transform:translateY(7px) rotate(45deg) }
+.menu-toggle[aria-expanded=true] span:nth-child(2) { opacity:0 }
+.menu-toggle[aria-expanded=true] span:last-child { transform:translateY(-7px) rotate(-45deg) }
+
+.hp-refresh .project-card img,.hp-refresh .service-img img,.portfolio-image img,.gallery-tile img { transition:transform .85s var(--hp-ease) }
+.hp-refresh .project-card:hover img,.hp-refresh .service-card:hover img,.portfolio-card:hover img,.gallery-tile:hover img { transform:scale(1.09) }
+.btn,.nav-contact,.text-link { transition:translate .32s var(--hp-ease), background-color .25s,color .25s }
+.btn span,.nav-contact span,.text-link span { display:inline-block; transition:translate .38s var(--hp-ease) }
+:is(.btn,.nav-contact,.text-link):hover span { translate:3px -2px }
+:where(.service-card,.portfolio-card,.gallery-tile,.review-card,.project-card).hp-tilt {
+  transform:perspective(980px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px) !important;
+  transition:transform .22s ease-out !important;
+}
+@media(max-width:540px) {
+  .demo-ribbon { padding:5px 10px; font-size:8px; letter-spacing:.09em }
+  .topbar-inner { padding:6px 0; gap:3px }
+  .topbar-inner>span,.topbar-links a { font-size:9px }
+  .secondary-inner,.secondary-inner a { min-height:36px }
+  .secondary-inner div { gap:clamp(4px,1.6vw,10px); min-width:100%; justify-content:space-between; padding-right:0 }
+  .secondary-inner a { font-size:clamp(8px,2.25vw,10px); letter-spacing:.04em }
+}
+
+@keyframes hp-wipe { from { clip-path:inset(0 0 0 100%) } to { clip-path:inset(0) } }
+@keyframes hp-zoom { from { transform:scale(1.14) } }
+@keyframes hp-scan { from { transform:translateX(0) } to { transform:translateX(-100%) } }
+@keyframes hp-line { from { transform:translateY(115%) rotate(2deg) } }
+@keyframes hp-rise { from { transform:translateY(28px); opacity:0 } }
+@keyframes hp-trace { from { stroke-dashoffset:1; fill-opacity:0 } }
+@keyframes hp-rail-in { from { transform:scaleX(0) } }
+@keyframes hp-panels { from { clip-path:inset(0 0 100% 0); transform:translateY(25px) } to { clip-path:inset(0) } }
+@keyframes hp-press { from { transform:perspective(1050px) translateY(55px) rotateX(-12deg); opacity:0 } }
+@keyframes hp-cue { 50% { translate:0 6px } }
+@media(prefers-reduced-motion:no-preference) {
+  .hp-opening .hp-view.hp-current { z-index:1; animation:hp-wipe 1.25s .62s var(--hp-ease) both }
+  .hp-opening .hp-scan { z-index:2; border-right:2px solid var(--hp-orange); animation:hp-scan 1.25s .62s var(--hp-ease) both }
+  .hp-opening .hp-view:first-child { visibility:visible }
+  .hp-opening .hp-plan > g:not([stroke-dasharray]) > path,
+  .hp-enter .hp-plan > g:not([stroke-dasharray]) > path {
+    stroke-dasharray:1; animation:hp-trace 1.2s var(--hp-ease) backwards;
+  }
+  .hp-opening .hp-plan > g:last-child > path { animation-delay:.28s }
+  .hp-refresh-hero h1 > span > * { animation:hp-line .92s var(--hp-ease) both }
+  .hp-refresh-hero h1 > span:nth-child(2)>* { animation-delay:.14s }
+  .hero-copy>.eyebrow,.hero-copy>p,.hero-actions,.page-hero-content>* { animation:hp-rise .9s var(--hp-ease) both }
+  .hero-copy>p,.page-hero-content h1 { animation-delay:.2s }
+  .hero-actions,.page-hero-content p { animation-delay:.32s }
+  .hp-next span { animation:hp-cue 1.7s 2 }
+  .hp-steps button[aria-pressed=true] svg path { stroke-dasharray:180; animation:hp-icon .95s var(--hp-ease) both }
+  @keyframes hp-icon { from { stroke-dashoffset:180 } }
+  .main-nav.open { animation:hp-panels .38s var(--hp-ease) both }
+  .hp-arrive { animation:hp-rise .83s var(--hp-ease) var(--wait,0s) backwards }
+  .hp-arrive:is(.service-card,.portfolio-card,.review-card,.gallery-tile) {
+    transform-origin:center bottom; animation-name:hp-press; animation-duration:.94s;
+  }
+  .hp-arrive:is(.project-card,.intro-image,.difference-visual,.story-photo,.feature-image,.wide-photo,.process-photo) {
+    animation-name:hp-panels; animation-duration:1.05s;
+  }
+  .hp-arrive:is(.project-card,.intro-image,.difference-visual,.story-photo,.feature-image,.wide-photo,.process-photo) > img {
+    animation:hp-zoom 1.5s var(--hp-ease) var(--wait,0s) backwards;
+  }
+  .hp-arrive .hp-build path[pathLength],.process-grid>div:hover .hp-build path[pathLength] {
+    stroke-dasharray:1; animation:hp-trace 1.45s var(--hp-ease) var(--wait,0s) backwards;
+  }
+  .hp-arrive .hp-build g:last-child path { animation-delay:calc(var(--wait,0s) + .32s) }
+  .hp-refresh .process-grid .hp-arrive span:after { animation:hp-rail-in .86s var(--hp-ease) var(--wait,0s) backwards }
+  .hp-arrive:focus-within { animation:none }
+  .value-list>div { transition:translate .35s var(--hp-ease) }
+  .value-list>div:hover { translate:7px 0 }
+  @supports (view-transition-name:root) {
+    @view-transition { navigation:auto }
+    ::view-transition-old(root) { animation:hp-out .25s both }
+    ::view-transition-new(root) { animation:hp-in .42s var(--hp-ease) both }
+    @keyframes hp-out { to { opacity:0; transform:translateY(-14px) } }
+    @keyframes hp-in { from { opacity:0; transform:translateY(24px) } }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *,*::before,*::after { animation:none!important; transition:none!important }
+  .hp-progress { display:none }
+  .hp-view.hp-enter { visibility:visible }
+}

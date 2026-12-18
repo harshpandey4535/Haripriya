@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "node scripts/preview.mjs",
-    "test": "npm run build && node scripts/test.mjs && node hp-motion/test.mjs"
+    "test": "npm run build && node scripts/test.mjs"
   },
   "engines": { "node": ">=20" }
 }

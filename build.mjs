@@ -1,42 +1,28 @@
 import fs from 'node:fs';
-import path from 'node:path';
-import os from 'node:os';
-import {brotliDecompressSync} from 'node:zlib';
-import {execFileSync} from 'node:child_process';
-// The GitHub checkout ships the base site in an archive. Never overwrite
-// editable site files or the build entry point in a local working copy.
-if (!fs.existsSync('scripts/build.mjs')) {
-  const packed = fs.readFileSync('haripriya-site-source.tar.br');
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'haripriya-build-'));
-  try {
-    const tar = path.join(temp, 'source.tar');
-    fs.writeFileSync(tar, brotliDecompressSync(packed));
-    execFileSync('tar', ['-xf', tar, '--skip-old-files', '--exclude=package.json'], {stdio:'inherit'});
-  } finally {
-    fs.rmSync(temp, {recursive:true, force:true});
+import { assembly } from './scripts/assembly.mjs';
+
+if (fs.existsSync('.env.local')) {
+  for (const line of fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)) {
+    const entry = line.match(/^\s*(VITE_[A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (entry && !process.env[entry[1]]) process.env[entry[1]] = entry[2].replace(/^['"]|['"]$/g, '');
   }
 }
-await import('./scripts/build.mjs');
 
-/* Apply the client-approved colour layer after the archived site is built.
-   This preserves all HTML layouts, content, and CMS logic. */
-const themeSource=path.join(process.cwd(),'brand-theme.css');
-const output=path.join(process.cwd(),'dist');
-const targetTheme=path.join(output,'assets','brand-theme.css');
-fs.copyFileSync(themeSource,targetTheme);
-let themedPages=0;
-for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.html'))){
-  const file=path.join(output,name);
-  const source=fs.readFileSync(file,'utf8');
-  if(source.includes('assets/brand-theme.css')){themedPages++;continue;}
-  if(!source.includes('</head>'))throw Error('Cannot inject brand stylesheet into '+name);
-  fs.writeFileSync(file,source.replace('</head>','<link rel="stylesheet" href="assets/brand-theme.css">\n</head>'));
-  themedPages++;
+const supabaseUrl = process.env.VITE_SUPABASE_URL || '';
+const supabaseKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
+if (/service_role|sb_secret_/i.test(supabaseKey)) throw Error('STOP: never expose a Supabase secret/service role key to the browser');
+if (supabaseUrl && !/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(supabaseUrl)) throw Error('Invalid VITE_SUPABASE_URL');
+
+fs.rmSync('dist', {recursive:true, force:true});
+fs.cpSync('assets', 'dist/assets', {recursive:true});
+const config = JSON.stringify({supabaseUrl, supabaseKey});
+fs.writeFileSync('dist/assets/config.js', `window.HARIPRIYA_CONFIG = ${config};\n`);
+
+const pages = fs.readdirSync('.', {withFileTypes:true}).filter(f => f.isFile() && f.name.endsWith('.html'));
+for (const {name} of pages) {
+  const html = fs.readFileSync(name, 'utf8');
+  const page = html.replace(/<!-- assembly ([0-3]) -->/g, (_, phase) => assembly(Number(phase)));
+  fs.writeFileSync('dist/' + name, page);
 }
-console.log('Applied blue-and-white Haripriya theme to '+themedPages+' pages.');
-
-// Approved lightweight static visual integration. No video media is built or shipped.
-await import('./hp-refresh/inject.mjs');
-
-// Architectural motion and interactive stages across all public pages.
-await import('./hp-motion/inject.mjs');
+if (!supabaseUrl || !supabaseKey) console.log('Build: presentation mode. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY for live CMS.');
+console.log(`Built ${pages.length} HTML pages in dist/`);
