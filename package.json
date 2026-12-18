@@ -1,11 +1,12 @@
 {
-  "name": "haripriya-engineering-website",
+  "name": "haripriya-engineering-cms",
   "private": true,
   "version": "1.0.0",
+  "description": "Haripriya Engineering Works multi-page website and Supabase-powered CMS",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "npm run build && node scripts/test.mjs && node hp-motion/test.mjs"
   },
-  "engines": {
-    "node": ">=20"
-  }
+  "engines": { "node": ">=20" }
 }
